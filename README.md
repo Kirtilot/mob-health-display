@@ -21,14 +21,14 @@ A client-side Fabric mod that shows a heart bar above mobs, just like your own h
 
 | | |
 |---|---|
-| Minecraft | 26.3 |
+| Minecraft | 26.4.1 |
 | Mod loader | [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer |
 | Required | [Fabric API](https://modrinth.com/mod/fabric-api) |
 | Optional | [Mod Menu](https://modrinth.com/mod/modmenu) (settings button in the mod list) |
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.3.
+1. Install Fabric Loader for Minecraft 26.4.1.
 2. Put `mob-heart-display-<version>.jar` and Fabric API into your `mods` folder.
 3. Start the game.
 

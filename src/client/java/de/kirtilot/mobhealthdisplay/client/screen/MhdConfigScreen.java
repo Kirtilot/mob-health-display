@@ -8,11 +8,11 @@ import de.kirtilot.mobhealthdisplay.client.texture.DesignOverrides;
 import de.kirtilot.mobhealthdisplay.client.texture.HeartDesign;
 import de.kirtilot.mobhealthdisplay.client.texture.HeartDesignManager;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -345,8 +345,8 @@ public class MhdConfigScreen extends Screen {
             for (int i = 0; i < rowToggles.size(); i++) {
                 int index = scroll + i;
                 CycleButton<Boolean> toggle = rowToggles.get(i);
-                toggle.visible = index < shownIds.size();
-                if (toggle.visible) toggle.setValue(selected.contains(shownIds.get(index)));
+                toggle.setVisible(index < shownIds.size());
+                if (toggle.isVisible()) toggle.setValue(selected.contains(shownIds.get(index)));
             }
             updateModeLabels();
         } else if (tab == Tab.DESIGNS) {
@@ -356,8 +356,8 @@ public class MhdConfigScreen extends Screen {
             for (int i = 0; i < rowDesigns.size(); i++) {
                 int index = scroll + i;
                 CycleButton<String> button = rowDesigns.get(i);
-                button.visible = index < shownIds.size();
-                if (button.visible) button.setValue(overrides.getOrDefault(shownIds.get(index), PACK_DEFAULT));
+                button.setVisible(index < shownIds.size());
+                if (button.isVisible()) button.setValue(overrides.getOrDefault(shownIds.get(index), PACK_DEFAULT));
             }
         }
     }
@@ -395,8 +395,8 @@ public class MhdConfigScreen extends Screen {
                 HeartDesign design = previewDesign(key);
                 int px = designButtonX() - PREVIEW_SIZE - 4;
                 int py = rowY + (LIST_ROW - PREVIEW_SIZE) / 2;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, design.container(), px, py, 0f, 0f, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, design.full(), px, py, 0f, 0f, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE);
+                graphics.blit(GuiPipeline.TEXTURED, design.container(), px, py, 0f, 0f, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE);
+                graphics.blit(GuiPipeline.TEXTURED, design.full(), px, py, 0f, 0f, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE, PREVIEW_SIZE);
             }
         }
 
@@ -440,7 +440,7 @@ public class MhdConfigScreen extends Screen {
     // ---------- shared ----------
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int titleWidth = this.font.width(this.title);
         graphics.text(this.font, this.title.getVisualOrderText(),
                 panelLeft + (PANEL_WIDTH - titleWidth) / 2, panelTop + PADDING, TITLE_COLOR, false);
@@ -449,7 +449,7 @@ public class MhdConfigScreen extends Screen {
         } else {
             extractGeneralScrollbar(graphics);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, a); // buttons on top
+        super.extractRenderState(graphics); // buttons on top
     }
 
     /** Thin scrollbar in the right border of the panel, only when not all settings fit. */
@@ -503,9 +503,9 @@ public class MhdConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a); // like vanilla: panorama without a world, then blur
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PANEL, panelLeft, panelTop, PANEL_WIDTH, panelHeight);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics); // like vanilla: panorama without a world, then blur
+        graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, panelLeft, panelTop, PANEL_WIDTH, panelHeight);
     }
 
     @Override
